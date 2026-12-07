@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequiredArgsConstructor
@@ -28,8 +29,9 @@ public class WordController {
     }
 
     @PostMapping("/words")
-    public String create(WordForm form) {
+    public String create(WordForm form, RedirectAttributes rttr) {
         wordService.create(form);
+        rttr.addFlashAttribute("msg", "저장했습니다. / သိမ်းပြီးပါပြီ ✅");
         return "redirect:/words";
     }
 
@@ -46,14 +48,16 @@ public class WordController {
     }
 
     @PostMapping("/words/{id}/edit")
-    public String update(@PathVariable("id") Long id, WordForm form) {
+    public String update(@PathVariable("id") Long id, WordForm form, RedirectAttributes rttr) {
         wordService.update(id, form);
+        rttr.addFlashAttribute("msg", "수정했습니다. / ပြင်ပြီးပါပြီ ✏️");
         return "redirect:/words/" + id;
     }
 
     @PostMapping("/words/{id}/delete")
-    public String delete(@PathVariable("id") Long id) {
+    public String delete(@PathVariable("id") Long id, RedirectAttributes rttr) {
         wordService.delete(id);
+        rttr.addFlashAttribute("msg", "삭제했습니다. / ဖျက်ပြီးပါပြီ 🗑️");
         return "redirect:/words";
     }
 
