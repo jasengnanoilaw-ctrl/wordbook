@@ -1,6 +1,8 @@
 package com.example.wordbook.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.*;
 
 @Entity
@@ -23,4 +25,7 @@ public class Word {
     private String category;
     private String exampleSentence;
     private boolean memorized;
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.REMOVE)
+    private List<Comment> comments = new ArrayList<>();
 }

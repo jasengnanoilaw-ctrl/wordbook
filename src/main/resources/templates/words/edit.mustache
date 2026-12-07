@@ -1,0 +1,14 @@
+{{>words/layout/header}}
+<h2>단어 수정 / Edit Word</h2>
+{{#word}}
+    <form action="/words/{{id}}/edit" method="post">
+        <input class="form-control mb-2" name="korean" value="{{korean}}" required>
+        <input class="form-control mb-2" name="myanmar" value="{{myanmar}}" required>
+        <input class="form-control mb-2" name="english" value="{{english}}" placeholder="English">
+        <input class="form-control mb-2" name="category" value="{{category}}" placeholder="Category">
+        <input class="form-control mb-2" name="exampleSentence" value="{{exampleSentence}}" placeholder="Example">
+        <button class="btn btn-success">Update</button>
+        <a class="btn btn-link" href="/words/{{id}}">Back</a>
+    </form>
+{{/word}}
+{{>words/layout/footer}}R

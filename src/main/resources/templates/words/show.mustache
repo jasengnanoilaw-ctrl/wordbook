@@ -1,0 +1,33 @@
+{{>words/layout/header}}
+{{#word}}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2>{{korean}}</h2>
+            <p class="fs-5">မြန်မာ: {{myanmar}}</p>
+            <p class="fs-5">English: {{english}}</p>
+            <p>Category: {{category}}</p>
+            <p>Example: {{exampleSentence}}</p>
+            <p>{{#memorized}}✅ 완료{{/memorized}}{{^memorized}}미완료{{/memorized}}</p>
+            <a class="btn btn-success" href="/words/{{id}}/edit">Edit</a>
+            <a class="btn btn-link" href="/words">Back</a>
+        </div>
+    </div>
+
+    <h5>메모 / Memo</h5>
+    <form action="/words/{{id}}/comments" method="post" class="d-flex gap-2 mb-3">
+        <input class="form-control" name="content" placeholder="메모 / မှတ်စု" required>
+        <button class="btn btn-primary text-nowrap">Add</button>
+    </form>
+
+    <ul class="list-group">
+        {{#comments}}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>{{content}}</span>
+                <form action="/words/{{word.id}}/comments/{{id}}/delete" method="post">
+                    <button class="btn btn-sm btn-outline-danger">✕</button>
+                </form>
+            </li>
+        {{/comments}}
+    </ul>
+{{/word}}
+{{>words/layout/footer}}
